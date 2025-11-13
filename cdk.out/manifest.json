@@ -1,0 +1,107 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "DeployLlmToAwsStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "DeployLlmToAwsStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "DeployLlmToAwsStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://514005485004/ap-southeast-2",
+      "properties": {
+        "templateFile": "DeployLlmToAwsStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::514005485004:role/cdk-hnb659fds-deploy-role-514005485004-ap-southeast-2",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::514005485004:role/cdk-hnb659fds-cfn-exec-role-514005485004-ap-southeast-2",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-514005485004-ap-southeast-2/368e13bdf782758be36fd25afaf4b4b3e3e19583ab15b480eba6447a73b24e1f.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "DeployLlmToAwsStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::514005485004:role/cdk-hnb659fds-lookup-role-514005485004-ap-southeast-2",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "DeployLlmToAwsStack.assets"
+      ],
+      "metadata": {
+        "/DeployLlmToAwsStack/SageMakerExecutionRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SageMakerExecutionRole7843F3B8"
+          }
+        ],
+        "/DeployLlmToAwsStack/HfHubModel": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "HfHubModel"
+          }
+        ],
+        "/DeployLlmToAwsStack/EndpointConfig": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EndpointConfig"
+          }
+        ],
+        "/DeployLlmToAwsStack/Endpoint": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Endpoint"
+          }
+        ],
+        "/DeployLlmToAwsStack/EndpointName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "EndpointName"
+          }
+        ],
+        "/DeployLlmToAwsStack/Region": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "Region"
+          }
+        ],
+        "/DeployLlmToAwsStack/InstanceType": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "InstanceType"
+          }
+        ],
+        "/DeployLlmToAwsStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/DeployLlmToAwsStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/DeployLlmToAwsStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "DeployLlmToAwsStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}

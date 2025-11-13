@@ -1,0 +1,20 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "368e13bdf782758be36fd25afaf4b4b3e3e19583ab15b480eba6447a73b24e1f": {
+      "source": {
+        "path": "DeployLlmToAwsStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "514005485004-ap-southeast-2": {
+          "bucketName": "cdk-hnb659fds-assets-514005485004-ap-southeast-2",
+          "objectKey": "368e13bdf782758be36fd25afaf4b4b3e3e19583ab15b480eba6447a73b24e1f.json",
+          "region": "ap-southeast-2",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::514005485004:role/cdk-hnb659fds-file-publishing-role-514005485004-ap-southeast-2"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

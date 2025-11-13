@@ -1,0 +1,224 @@
+{
+  "version": "tree-0.1",
+  "tree": {
+    "id": "App",
+    "path": "",
+    "children": {
+      "DeployLlmToAwsStack": {
+        "id": "DeployLlmToAwsStack",
+        "path": "DeployLlmToAwsStack",
+        "children": {
+          "SageMakerExecutionRole": {
+            "id": "SageMakerExecutionRole",
+            "path": "DeployLlmToAwsStack/SageMakerExecutionRole",
+            "children": {
+              "ImportSageMakerExecutionRole": {
+                "id": "ImportSageMakerExecutionRole",
+                "path": "DeployLlmToAwsStack/SageMakerExecutionRole/ImportSageMakerExecutionRole",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.Resource",
+                  "version": "2.139.1"
+                }
+              },
+              "Resource": {
+                "id": "Resource",
+                "path": "DeployLlmToAwsStack/SageMakerExecutionRole/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                  "aws:cdk:cloudformation:props": {
+                    "assumeRolePolicyDocument": {
+                      "Statement": [
+                        {
+                          "Action": "sts:AssumeRole",
+                          "Effect": "Allow",
+                          "Principal": {
+                            "Service": "sagemaker.amazonaws.com"
+                          }
+                        }
+                      ],
+                      "Version": "2012-10-17"
+                    },
+                    "description": "Exec role for simple HF demo endpoint",
+                    "managedPolicyArns": [
+                      {
+                        "Fn::Join": [
+                          "",
+                          [
+                            "arn:",
+                            {
+                              "Ref": "AWS::Partition"
+                            },
+                            ":iam::aws:policy/AmazonSageMakerFullAccess"
+                          ]
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                  "version": "2.139.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_iam.Role",
+              "version": "2.139.1"
+            }
+          },
+          "HfHubModel": {
+            "id": "HfHubModel",
+            "path": "DeployLlmToAwsStack/HfHubModel",
+            "attributes": {
+              "aws:cdk:cloudformation:type": "AWS::SageMaker::Model",
+              "aws:cdk:cloudformation:props": {
+                "executionRoleArn": {
+                  "Fn::GetAtt": [
+                    "SageMakerExecutionRole7843F3B8",
+                    "Arn"
+                  ]
+                },
+                "modelName": "hf-demo-DeployLl",
+                "primaryContainer": {
+                  "environment": {
+                    "HF_MODEL_ID": "distilbert-base-uncased-finetuned-sst-2-english",
+                    "HF_TASK": "text-classification"
+                  },
+                  "image": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "763104351884.dkr.ecr.",
+                        {
+                          "Ref": "AWS::Region"
+                        },
+                        ".amazonaws.com/huggingface-pytorch-inference:2.6.0-transformers4.51.3-cpu-py312-ubuntu22.04"
+                      ]
+                    ]
+                  },
+                  "mode": "SingleModel"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_sagemaker.CfnModel",
+              "version": "2.139.1"
+            }
+          },
+          "EndpointConfig": {
+            "id": "EndpointConfig",
+            "path": "DeployLlmToAwsStack/EndpointConfig",
+            "attributes": {
+              "aws:cdk:cloudformation:type": "AWS::SageMaker::EndpointConfig",
+              "aws:cdk:cloudformation:props": {
+                "endpointConfigName": "hf-demo-config-DeployLl",
+                "productionVariants": [
+                  {
+                    "variantName": "AllTraffic",
+                    "initialInstanceCount": 1,
+                    "initialVariantWeight": 1,
+                    "instanceType": "ml.m5.large",
+                    "modelName": "hf-demo-DeployLl"
+                  }
+                ]
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_sagemaker.CfnEndpointConfig",
+              "version": "2.139.1"
+            }
+          },
+          "Endpoint": {
+            "id": "Endpoint",
+            "path": "DeployLlmToAwsStack/Endpoint",
+            "attributes": {
+              "aws:cdk:cloudformation:type": "AWS::SageMaker::Endpoint",
+              "aws:cdk:cloudformation:props": {
+                "endpointConfigName": "hf-demo-config-DeployLl",
+                "endpointName": "hf-demo-endpoint-DeployLl"
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_sagemaker.CfnEndpoint",
+              "version": "2.139.1"
+            }
+          },
+          "EndpointName": {
+            "id": "EndpointName",
+            "path": "DeployLlmToAwsStack/EndpointName",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.139.1"
+            }
+          },
+          "Region": {
+            "id": "Region",
+            "path": "DeployLlmToAwsStack/Region",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.139.1"
+            }
+          },
+          "InstanceType": {
+            "id": "InstanceType",
+            "path": "DeployLlmToAwsStack/InstanceType",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.139.1"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "DeployLlmToAwsStack/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "DeployLlmToAwsStack/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.139.1"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.4.2"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "DeployLlmToAwsStack/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.139.1"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "DeployLlmToAwsStack/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.139.1"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.139.1"
+        }
+      },
+      "Tree": {
+        "id": "Tree",
+        "path": "Tree",
+        "constructInfo": {
+          "fqn": "constructs.Construct",
+          "version": "10.4.2"
+        }
+      }
+    },
+    "constructInfo": {
+      "fqn": "aws-cdk-lib.App",
+      "version": "2.139.1"
+    }
+  }
+}
